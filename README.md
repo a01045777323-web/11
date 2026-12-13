@@ -1,34 +1,38 @@
 # AI 코드 학습 데이터
 
-이 저장소에는 로컬 AI 코드 학습용 JSONL 데이터와 Windows 적용 스크립트를 포함합니다.
+학습 데이터와 원클릭 적용 스크립트가 들어 있습니다.
 
-## 파일
+## 가장 쉬운 사용법
 
-- `data/train/code.jsonl`: 코드 작성·검토 학습 데이터 187건
-- `apply_training_pack.bat`: 기존 학습 파일을 백업하고 새 데이터를 복사하는 Windows 스크립트
+1. 저장소를 내려받습니다.
+2. 저장소 폴더의 `apply_training_pack.bat`를 실행합니다.
+3. 프로젝트 폴더를 자동으로 찾지 못하면 폴더 선택창이 열립니다.
+4. JSONL 검증, 기존 파일 백업, 새 데이터 복사를 자동으로 완료합니다.
 
-## 적용 방법
+보통은 사용자 지정 항목을 입력할 필요가 없습니다.
 
-1. 이 저장소의 파일을 로컬 프로젝트 폴더에 내려받습니다.
-2. `apply_training_pack.bat`를 실행합니다.
-3. 압축 파일이 아니라 `data/train/code.jsonl`을 사용할 때는 아래 경로에 직접 복사합니다.
+## 포함된 파일
 
-```text
-프로젝트 폴더\data\train\code.jsonl
+- `apply_training_pack.bat`: 원클릭 Windows 실행 파일
+- `apply_training.py`: 자동 탐색·검증·백업·복사 도구
+- `data/train/code.jsonl`: 코드 작성·검토 학습 예제 187건
+
+## 프로젝트 폴더 지정
+
+자동 탐색이 실패하면 폴더 선택창에서 `train_qlora.py`가 있는 폴더를 선택합니다.
+
+명령줄로 바로 지정할 수도 있습니다.
+
+```bat
+py -3 apply_training.py --project "C:\프로젝트 경로"
 ```
-
-기존 `code.jsonl`은 스크립트 실행 시 타임스탬프가 포함된 백업 파일로 남깁니다.
 
 ## 재학습
 
-AI 앱과 Ollama를 종료한 뒤 프로젝트 폴더에서 다음을 실행할 수 있습니다.
+스크립트가 적용을 마치면 다음 명령을 출력합니다.
 
-```powershell
+```text
 python train_qlora.py code unsloth/Qwen2.5-Coder-14B-Instruct-bnb-4bit
 ```
 
-새 모델은 기존 모델과 동일한 고정 시험 세트로 비교한 뒤 적용하세요.
-
-## 포함되지 않은 정보
-
-이 저장소에는 API 키, 원본 메모리 데이터베이스, 개인 작업 폴더 또는 비밀 설정을 포함하지 않습니다.
+실행 전 AI 앱과 Ollama를 종료하세요. 새 모델은 기존 모델과 고정 시험 세트로 비교한 뒤 적용합니다.
